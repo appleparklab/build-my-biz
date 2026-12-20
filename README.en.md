@@ -4,7 +4,7 @@
 
 Build My Biz is a business development toolkit for Codex and Claude Code. It helps you choose a market, design an offer, check whether it can make money and prepare a real customer test or operational pilot.
 
-[日本語](README.md) · [Get started](#install) · [What you can do](#goals) · [Deliverables](#outputs) · [Specialist skills](#team)
+[日本語](README.md) · [Get started](#install) · [What you can do](#goals) · [Guided workshop](#workshop) · [Deliverables](#outputs) · [Specialist skills](#team)
 
 If you have no idea yet, start with a skill you have, a problem you understand or resources you can use. If you run a business, bring a website, a description of what you sell or a problem with growth or margins.
 
@@ -21,6 +21,26 @@ If you have no idea yet, start with a skill you have, a problem you understand o
 | Set a strategy | Choose a segment, explain why buyers would choose you and decide where to spend time and capital. |
 | Evaluate an investment | Estimate required capital, realistic capacity, break-even volume and cash recovery. Identify what could invalidate the plan. |
 | Put the plan to work | Prepare a first offer, a buyer pitch, pilot instructions, a spending limit and a way to measure results. |
+
+<a id="workshop"></a>
+## Delegate the research or work through it together
+
+If your direction is clear, give the AI your goals and constraints and ask for a plan. If you want to explore options, **the AI can guide a workshop one question at a time**. Work on your own or share the screen with colleagues.
+
+```text
+$build-my-biz Guide me through a new business workshop.
+Ask one question at a time and wait for my reply.
+Pause when we have options to compare. Let me choose one before you draft a plan for the first sale.
+```
+
+| Step | The AI helps you | You decide |
+| --- | --- | --- |
+| Explore strengths | Identify reusable experience, assets and recurring requests | Which resources and constraints matter |
+| Generate options | Research real businesses and propose different buyers and revenue models | Which ideas to keep, combine or drop |
+| Narrow the choices | Challenge demand and delivery assumptions and model different prices and workloads | Which conditions justify a test |
+| Prepare to act | Draft the offer, pilot steps and measurement plan | What to test, with whom and by when |
+
+For an existing business, use the same process to isolate a costly step and choose the first improvement to try.
 
 <picture>
   <source media="(max-width: 680px)" srcset="docs/agent-flow-mobile.png">
