@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Build My Biz</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142e30;--dim:#546968;--teal:#006858;--line:#d9e1dc;--paper:#f6f7f2;--acid:#d6f580;--rust:#ae4125}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.75 "Yu Gothic UI","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;overflow-wrap:anywhere}
+h1,h2,h3,p,ul{margin:0}a{color:var(--teal);text-underline-offset:3px}button,input,textarea,select{font:inherit;color:inherit}button,select{cursor:pointer}button{font-weight:650;border:1px solid var(--line);border-radius:10px;padding:9px 17px;background:white;transition:background .15s}button:hover{border-color:var(--teal);background:#eff6ee}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #f9a542;outline-offset:3px}button:active{transform:translateY(1px)}
+.wrap{max-width:1176px;padding:0 34px;margin:auto}header{border-bottom:1px solid var(--line);background:white}.top,.flex,.line,.actions,.brand{display:flex;align-items:center;gap:12px}.top,.line{justify-content:space-between}.top{min-height:76px}.brand{font:bold 23px/1 Arial;letter-spacing:-1px}.brand svg{width:36px;height:36px}.badge,.small,small{font-size:12px;color:var(--dim)}.badge{padding:4px 10px;background:#edf1ec;border-radius:6px;font-weight:bold}.primary{background:var(--ink);color:white;border-color:var(--ink)}.primary:hover{background:#185957}
+.intro{padding:36px 0 24px}.eyebrow,.kicker{font:bold 11px/1.6 Arial,sans-serif;letter-spacing:.14em;color:var(--teal)}.eyebrow{display:flex;align-items:center;gap:10px}.eyebrow:before{content:"";width:24px;height:2px;background:currentColor}
+h1{font-size:clamp(26px,3vw,36px);line-height:1.45;letter-spacing:-.04em;margin:8px 0}h2{font-size:21px;letter-spacing:-.03em}h3{font-size:16px}.muted,.intro p{color:var(--dim)}.intro details{margin-top:12px}summary{color:var(--teal);font-size:14px;cursor:pointer;font-weight:bold}ul{padding-left:20px}.context{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:15px 0}.toolbar{display:flex;gap:24px;overflow:auto;border-bottom:1px solid var(--line);margin-bottom:22px}.toolbar button{white-space:nowrap;color:var(--dim);background:none;border:0;border-radius:0;border-bottom:3px solid transparent;padding:10px 1px;font-size:15px}.toolbar b{font:12px monospace;margin-right:9px}.toolbar .on{color:var(--teal);border-color:var(--teal)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:16px}
+.opt{display:flex;flex-direction:column;align-items:stretch;text-align:left;background:white;border-radius:16px;min-width:0;padding:20px 22px;font-weight:400;gap:5px}
+.opt strong{font-size:19px;letter-spacing:-.03em}.opt p{flex:1;font-size:14px}.opt .num{font:600 13px monospace;letter-spacing:1px;opacity:.82}.opt .tick{height:22px;width:22px;border-radius:50%;border:1px solid #adbfbc;display:grid;place-items:center;font:bold 13px Arial}.opt .calc{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13px}.calc b{font:700 20px Arial,sans-serif;letter-spacing:-.04em}.opt[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink);box-shadow:0 4px 12px #193d3414}.opt[aria-pressed=true] .calc{border-color:#416061}.opt[aria-pressed=true] .tick{color:var(--ink);background:var(--acid)}.opt[aria-pressed=true] .num,.opt[aria-pressed=true] b{color:var(--acid)}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:24px 26px;margin-top:17px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}.focus{margin:15px 0;padding:15px 18px;background:#edf5e8;border-radius:9px}.focus h3{color:var(--teal)}.point{border-left:3px solid #accfbc;padding-left:14px;margin-top:14px}.risk{border-color:#e1ad86}.risk h3,.negative{color:var(--rust)}
+#sources{margin:20px 0}#sources p,.source p{font-size:14px}.source{border-top:1px solid var(--line);margin:12px 0;padding-top:12px}#chooser{margin:12px 0;font-weight:bold}.right{text-align:right}.large{font-size:26px;font-weight:bold;font-variant-numeric:tabular-nums}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}label{display:block;font-weight:600;font-size:14px}input,select,textarea{width:100%;border:1px solid #bfceca;background:#fff;border-radius:8px;padding:10px 12px;margin-top:4px;min-width:0}input[type=number]{font:600 18px Arial}textarea{resize:vertical;display:block;min-height:104px;font-weight:400}
+#results .line{padding:8px 0;border-bottom:1px solid var(--line)}.bar{display:block;height:7px;border-radius:5px;background:#ecf0ed;overflow:hidden;margin:5px 0 12px}.bar i{display:block;height:100%;background:var(--teal)}.bar .loss{background:var(--rust)}.barlabel{font-size:14px}.actions{flex-wrap:wrap;margin:22px 0}.stack{display:grid;gap:14px}#message{white-space:pre-wrap}.timeline{margin:18px 0}.timeline .line{justify-content:flex-start;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}.timeline b{flex:none;min-width:62px;color:var(--teal)}
+#feedback{background:#edf5e8;border-radius:8px;margin:12px 0;padding:10px 15px}#feedback:empty,[hidden]{display:none!important}
+footer{margin:26px 0;border-top:1px solid var(--line);padding:20px 0 36px;color:var(--dim);font-size:13px}.tag{display:inline-block;font-size:12px;border-radius:6px;padding:4px 10px;background:#edf5e8;color:var(--teal)}.top .actions{margin:0}.help{background:#fff4dd;padding:10px 14px;margin:10px 0;border-radius:9px}
+@media(max-width:740px){.wrap{padding:0 16px}.intro{padding:22px 0 12px}.pair,.context{grid-template-columns:1fr;gap:10px}.top{min-height:64px}.top .badge,.toolbar b{display:none}.brand{font-size:19px;gap:7px}.brand svg{width:28px}.top button{padding:7px 10px;font-size:13px}.panel{padding:18px}.opt{padding:14px 17px;gap:2px}.opt .calc{margin-top:6px;padding-top:6px}.opt strong{font-size:17px}.grid{gap:10px}.toolbar{justify-content:space-between;gap:10px}.toolbar button{font-size:14px}.actions button{padding:9px 11px;font-size:14px}.large{font-size:22px}.line{flex-wrap:wrap}.fields{gap:10px}.timeline .line{flex-wrap:nowrap}h2{font-size:19px}}
+@media print{.toolbar,button,footer,.top .actions,#feedback,.inputlog{display:none!important}body{background:white;font-size:11pt}.wrap{padding:0}section[hidden]{display:block!important}.panel,.opt,.source{break-inside:avoid}.opt[aria-pressed=true]{background:white;color:black;border:2px solid black}.opt[aria-pressed=true] b,.opt[aria-pressed=true] .num{color:black}.grid{display:block}.opt{width:100%;display:flex}.panel{padding:13px}}
+</style></head>
+<body>
+<header><div class="wrap top"><div class="brand"><svg aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#143333"/><path d="M9 28V11h9a6 6 0 0 1 0 12h-3v5m6 0V16h5a6 6 0 0 1 0 12Z" fill="none" stroke="#d6f580" stroke-width="3.5"/><circle cx="29" cy="10" r="3" fill="white"/></svg>Build My Biz</div><div class="actions"><span class="badge" id="badge"></span><button class="primary" id="save">保存して再開 ↓</button></div></div></header>
+<main class="wrap">
+<div class="intro"><div class="eyebrow">BUSINESS WORKSHOP</div><h1 id="title"></h1><p id="goal"></p>
+<details id="background"><summary>前提と自社の強み</summary><div id="context"></div></details></div>
+<nav class="toolbar" aria-label="検討手順"><button data-tab="0"><b>01</b>事業案を比較</button><button data-tab="1"><b>02</b>採算を試算</button><button data-tab="2"><b>03</b>提案と検証</button><button data-tab="3"><b>04</b>結果を記録</button></nav>
+<div id="feedback" role="status"></div>
+<div id="chooser" hidden><label>検討中の事業案<select id="choose"></select></label></div>
+<section id="compare"><div class="grid" id="cards"></div><div class="panel" id="detail"></div>
+<details id="edit" class="panel"><summary>選んだ案を編集する</summary><div class="fields"><label>案の名前<input id="name"></label><label>支払う人<input id="payer"></label></div>
+<div class="stack"><label>使う人<input id="buyer"></label><label>提供内容と課金単位<textarea id="offer"></textarea></label><label>提案文　<small>{price} は試算の単価に置き換わります</small><textarea id="draft"></textarea></label><label>7日以内の一手<textarea id="experiment"></textarea></label></div></details>
+<div id="sources"></div></section>
+<section id="finance" hidden><div class="pair"><div class="panel"><div class="line"><h2>試算の前提</h2><button id="reset">元の値に戻す</button></div><div class="fields" id="fields"></div><p class="small">金額は円。件数には、月内の同じ単位の取引を入力します。0と未入力は区別されます。</p></div><div class="panel"><h2>月間の試算</h2><div id="results" aria-live="polite"></div></div></div><div class="panel" id="scenario"></div></section>
+<section id="proposal" hidden><div id="plan"></div></section>
+<section id="record" hidden><div class="panel stack"><h2>実際の反応と次の判断</h2><div id="history"></div><div class="inputlog stack"><div class="fields"><label>観測した日<input id="date" type="date"></label><label>反応の種類<select id="kind"><option>未返信</option><option>関心あり</option><option>見積依頼</option><option>発注</option><option>入金</option><option>見送り</option><option>工数の実測</option><option>その他</option></select></label></div><label>観測した事実<textarea id="result" placeholder="例　見積依頼を受けた。納期を聞かれたが、発注はまだ。"></textarea></label><div><button id="add">記録に追加</button></div></div><label>判断<select id="stage"><option>仮説</option><option>検証中</option><option>続行</option><option>変更</option><option>保留</option></select></label><label>選んだ理由・次回確認すること<textarea id="memo"></textarea></label></div></section>
+<div class="actions"><button class="primary" id="next"></button><button id="report">企画書を保存 ↓</button><button id="print">印刷・PDF</button><button id="import">保存データを開く</button><input type="file" accept=".json" id="file" hidden></div>
+<footer><strong>次回のAIとの対話</strong>　「保存して再開」でJSONをダウンロードし、Build My Biz に添えて「この続きから」と伝えてください。画面内で編集した内容は保存するまで端末に残りません。外部への自動送信はありません。金額は試算です。</footer>
+</main><script>/*MODEL*/</script><script>
+'use strict';
+let d=Biz.validate(/*CASE*/);
+const $=id=>document.getElementById(id),yen=Biz.yen,cur=()=>d.options[d.selected],orig=()=>JSON.parse(JSON.stringify(d.options.map(o=>o.economics??null)));
+let start=orig(),idx=0,dirty=false;
+const labels=['単価（円／件）','工数（時間／件）','時間単価（円）','他の変動費（円／件）','月間件数（件）','月間固定費（円）'];
+function el(tag,t='',cls=''){const x=document.createElement(tag);x.className=cls;x.textContent=t;return x}
+function put(p,...children){p.append(...children);return p}
+function ln(a,b,cls=''){return put(el('div','','line '+cls),el('span',a),el('b',b))}
+function point(t,v,cls=''){return put(el('div','','point '+cls),el('h3',t),el('p',v))}
+function note(s){$('feedback').textContent=s}
+function touch(){dirty=true;note('');$('badge').textContent='未保存の変更'}
+function drawCards(){
+ $('cards').replaceChildren(...d.options.map((o,i)=>{
+ const b=el('button','','opt');b.setAttribute('aria-pressed',i===d.selected);b.onclick=()=>{select(i);$('cards').children[i].focus({preventScroll:true})};
+ const c=Biz.calc(o.economics);
+ return put(b,put(el('div','','line'),el('span','案 '+String(i+1).padStart(2,'0')+'　'+o.payer,'num'),el('span',i===d.selected?'✓':'','tick')),el('strong',o.name),el('p',Biz.expand(o.offer,o)),ln('月間の利益試算',c?yen(c.monthly):'未試算','calc'),el('small',Biz.capacity(o),Biz.capacity(o).includes('超過')?'negative':''));
+ }));
+ const o=cur();
+ $('detail').replaceChildren(put(el('div','','line'),el('h2',o.name),el('span','選択中','tag')),el('p','使う人　'+o.buyer+'　／　支払う人　'+o.payer,'muted'),put(el('div','','pair'),point('試す理由',o.why),point('見送りの理由',o.risk,'risk')),point('現在の代替手段',o.alternative),put(el('div','','focus'),el('h3','7日以内の一手'),el('p',Biz.expand(o.test,o))));
+ $('sources').replaceChildren(el('h3','参考事例と、分かっていないこと'));
+ if(!o.proof.length)$('sources').append(el('p','外部の裏付けは未確認です。','muted'));
+ o.proof.forEach(n=>{const s=d.sources[n-1],a=el('a',s.title+' ↗');a.href=s.url;a.target='_blank';a.rel='noreferrer noopener';
+ $('sources').append(put(el('div','','source'),a,el('small','　'+s.asOf),el('p',s.observation),el('p',s.limit,'muted')))});
+}
+function finance(){
+ const c=Biz.calc(cur().economics),e=cur().economics,r=$('results'),s=$('scenario');r.replaceChildren();s.replaceChildren();
+ if(!c){r.append(el('p','仮定する数値を6項目入力すると計算します。','help'));s.hidden=true;return}
+ const p=el('div',yen(c.monthly),'large '+(c.monthly<0?'negative':''));
+ r.append(el('small','月間売上から変動費・固定費を引いた金額'),p,ln('月間売上',yen(c.sales)),ln('1件の変動費',yen(c.cost)),ln('1件の限界利益',yen(c.margin)),ln('損益分岐点',c.even===null?'到達不可':c.even+'件／月'),ln('1件の限界工数',c.cap===null?'時給0円のため算出外':c.cap<0?'変動費が単価超過':c.cap.toFixed(2)+'時間'));
+ if(Biz.capacity(cur()))r.append(ln('必要な作業時間',Biz.capacity(cur()),Biz.capacity(cur()).includes('超過')?'negative':''));
+ if(c.margin<=0)r.append(el('p','単価か作業範囲の見直しが必要です。','help'));
+ s.hidden=false;s.append(el('h2','受注件数を変えたらどうなる？'));
+ const runs=[0,1,2].map(i=>Biz.interval(e,i)),max=Math.max(1,...runs.map(n=>Math.abs(n*c.margin-e.fixed)));
+ runs.forEach((n,i)=>{let value=n*c.margin-e.fixed,b=el('i','',value<0?'loss':'');b.style.width=(100*Math.abs(value)/max)+'%';s.append(ln(['半分','標準','1.5倍'][i]+'　'+n+'件',yen(value),'barlabel'),put(el('div','','bar'),b));const cap=Biz.capacity(cur(),n);if(cap)s.append(el('small',cap,cap.includes('超過')?'negative':''))});
+ s.append(el('small','月間試算 ＝（単価 − 工数 × 時間単価 − その他変動費）× 月間件数 − 月間固定費。税や未計上の費用は別途確認。'))
+}
+function proposal(){
+ const o=cur(),panel=()=>el('div','','panel');
+ const m=el('p',Biz.expand(o.message,o));m.id='message';
+ const t=put(el('div','','timeline'),...Biz.mile(o).map((x,i)=>put(el('div','','line'),el('b',(i+1)*30+' 日'),el('span',x))));
+ $('plan').replaceChildren(put(panel(),el('h2','最初の提案文'),m,el('small','下書きです。相手先に自動で送信されることはありません。')),put(panel(),el('h2','7日間で確認すること'),el('p',Biz.expand(o.test,o)),put(el('div','','pair'),point('続ける条件',o.pass),point('見直す条件',o.fail,'risk'))),put(panel(),el('h2','90日間の実行計画'),t));
+}
+function historyView(){
+ $('history').replaceChildren(...d.history.map(h=>point(h.date+'　'+h.kind,h.detail)));
+ if(!d.history.length)$('history').append(el('p','実際の回答・受注・作業時間を記録します。見積依頼と発注は区別します。','muted'))
+}
+function amount(){
+ const boxes=[...$('fields').querySelectorAll('input')],values=boxes.map(x=>x.value);
+ if(boxes.some(b=>b.validity.badInput)||values.some(x=>x==='')&&values.some(x=>x!==''))throw Error('仮定の6項目をすべて入力してください。');
+ const v=values.every(x=>x==='')?null:Object.fromEntries(Biz.fields.map((k,i)=>[k,Number(values[i])]));
+ Biz.calc(v);cur().economics=v
+}
+const editFields={name:'name',buyer:'buyer',payer:'payer',offer:'offer',draft:'message',experiment:'test'};
+function editInputs(){
+ for(const [id,k] of Object.entries(editFields)){
+  $(id).value=cur()[k];
+  $(id).oninput=()=>{touch();cur()[k]=$(id).value;$('choose').options[d.selected].text=cur().name;refresh()}
+ }
+}
+function valid(){try{amount();Biz.validate(d);return true}catch(e){note('入力内容を確認してください。'+e.message);return false}}
+function inputs(){
+ $('fields').replaceChildren(...Biz.fields.map((k,i)=>{
+ const b=el('input');b.type='number';b.min=0;b.step=k==='units'?1:'any';b.value=cur().economics?.[k]??'';b.placeholder='未入力';b.id=k;
+ b.oninput=()=>{touch();try{amount();refresh()}catch(e){$('results').replaceChildren(el('p',e.message,'help'));$('scenario').hidden=true}};
+ return put(el('label',labels[i]),b)
+ }));
+}
+function refresh(){drawCards();finance();proposal()}
+function select(i){
+ if(!valid()){$('choose').value=d.selected;return}
+ if(i!==d.selected){
+  if($('result').value.trim()&&!record()){$('choose').value=d.selected;return}
+  cur().decision={stage:d.stage,memo:d.memo};d.selected=i;
+  d.stage=cur().decision?.stage||'仮説';d.memo=cur().decision?.memo||'';
+  delete cur().decision;$('stage').value=d.stage;$('memo').value=d.memo;touch()
+ }
+ $('choose').value=i;inputs();editInputs();refresh();
+}
+function tab(i){
+ if(!valid())return;
+ idx=i;['compare','finance','proposal','record'].forEach((id,n)=>$(id).hidden=n!==i);
+ document.querySelectorAll('[data-tab]').forEach((b,n)=>{b.classList.toggle('on',i===n);b.setAttribute('aria-current',i===n?'step':'false')});
+ $('chooser').hidden=i===0;$('next').textContent=['採算を試算する →','提案と検証へ →','結果を記録する →','保存して再開 ↓'][i]
+}
+function init(){
+ $('title').textContent=d.title;document.title=d.title+' | Build My Biz';$('goal').textContent=d.goal;$('badge').textContent=d.stage;
+ const list=(t,a)=>put(el('div'),el('h3',t),put(el('ul'),...a.map(x=>el('li',x))));
+ $('context').replaceChildren(el('p',d.business),put(el('div','','context'),list('前提',d.facts),list('使える強み',d.assets)));
+ $('choose').replaceChildren(...d.options.map((o,i)=>new Option(o.name,i)));$('choose').value=d.selected;
+ $('memo').value=d.memo;$('stage').value=d.stage;$('result').value='';
+ const now=new Date();$('date').value=new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+ historyView();inputs();editInputs();refresh();tab(0);
+}
+function record(){
+ const val=$('result').value.trim();
+ if(!val||!$('date').value){note('観測日と実際の反応を入力してください。');return false}
+ d.history.push({date:$('date').value,kind:$('kind').value,detail:cur().name+'　'+val});
+ $('result').value='';touch();historyView();note('記録を追加しました。次回に引き継ぐにはJSONを保存してください。');return true;
+}
+function ready(){return valid()&&(!$('result').value.trim()||record())}
+function download(json){
+ if(!ready())return;
+ const a=el('a');a.href=URL.createObjectURL(new Blob([json?JSON.stringify(d,null,2):Biz.report(d)],{type:json?'application/json':'text/markdown;charset=utf-8'}));
+ a.download=json?'build-my-biz.json':'build-my-biz.md';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+ if(json){dirty=false;$('badge').textContent=d.stage}
+ note(json?'保存したJSONを次回の会話に添えて「この続きから」と伝えてください。':'企画書のダウンロードを開始しました。再開にはJSONも保存してください。')
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(+b.dataset.tab));
+$('next').onclick=()=>{if(idx===3)return download(true);let i=idx;tab(idx+1);if(idx!==i)document.querySelector('nav').scrollIntoView()};
+$('choose').onchange=e=>select(+e.target.value);
+$('reset').onclick=()=>{cur().economics=start[d.selected]?{...start[d.selected]}:null;touch();inputs();refresh()};
+$('add').onclick=record;$('stage').onchange=e=>{d.stage=e.target.value;touch()};$('memo').oninput=e=>{d.memo=e.target.value;touch()};$('result').oninput=touch;
+$('save').onclick=()=>download(true);$('report').onclick=()=>download(false);$('print').onclick=()=>{if(ready())window.print()};
+$('import').onclick=()=>{if(!dirty||confirm('この画面の未保存の変更を破棄して読み込みますか？'))$('file').click()};
+$('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{if(f.size>4000000)throw Error('4MB以下の案件JSONを指定してください。');
+ const incoming=Biz.validate(JSON.parse((await f.text()).replace(/^\uFEFF/,'')));
+ d=incoming;start=orig();dirty=false;init();note('保存した案件を読み込みました。');window.scrollTo(0,0)
+ }catch(error){note('読み込めません。'+error.message)}
+ finally{e.target.value=''}
+};
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+init();
+</script></body></html>

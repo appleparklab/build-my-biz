@@ -1,0 +1,8 @@
+debug.log
+node_modules/
+.agents/
+.claude/
+.biz-*/
+private/
+round-*/
+*.local.json

@@ -1,0 +1,62 @@
+(function(){
+'use strict';
+const fields=['price','hours','rate','extra','units','fixed'];
+function check(b,msg){if(!b)throw new Error(msg)}
+function calc(e){
+ if(e==null)return null;
+ for(const k of fields)check(typeof e[k]==='number'&&Number.isFinite(e[k])&&e[k]>=0&&e[k]<=1e10,'数値を確認してください '+k);
+ check(Number.isInteger(e.units)&&e.units<=1000000,'月間件数は0〜100万の整数です');
+ const cost=e.hours*e.rate+e.extra, margin=e.price-cost;
+ check([cost,margin,margin*e.units-e.fixed,e.price*e.units].every(v=>Math.abs(v)<Number.MAX_SAFE_INTEGER),'金額が大きすぎます');
+ return {cost,margin,monthly:margin*e.units-e.fixed,sales:e.price*e.units,even:margin>0?Math.ceil(e.fixed/margin):margin===0&&e.fixed===0?0:null,cap:e.rate>0?(e.price-e.extra)/e.rate:null};
+}
+function capacity(o,n=o.economics?.units){
+ if(!o.economics||o.availableHours==null)return '';
+ const used=Number((n*o.economics.hours).toFixed(4));
+ return (used>o.availableHours?'時間超過　':'')+used+'時間 / 月'+o.availableHours+'時間';
+}
+function validate(d){
+ const words=(v,keys)=>keys.split(' ').forEach(k=>check(typeof v?.[k]==='string'&&v[k].trim(),k+' が空です'));
+ words(d,'title business goal');
+ for(const k of ['assets','facts'])check(Array.isArray(d[k])&&d[k].every(x=>typeof x==='string'),k+' は文字列の配列です');
+ check(Array.isArray(d.sources),'sources が必要です');
+ for(const s of d.sources){words(s,'title asOf url observation limit');let u=new URL(s.url);check(['https:','http:'].includes(u.protocol)&&!u.username&&!u.password,'出典URLが不正です')}
+ check(Array.isArray(d.options)&&d.options.length>0&&d.options.length<=10,'候補は1〜10案です');
+ for(const o of d.options){
+  words(o,'name buyer payer offer why alternative risk test pass fail message');
+  check(Array.isArray(o.proof)&&o.proof.every(n=>Number.isInteger(n)&&n>0&&n<=d.sources.length),'出典番号を確認してください');
+  if(o.economics!=null)calc(o.economics);
+  if(o.availableHours!=null)check(Number.isFinite(o.availableHours)&&o.availableHours>=0,'月の作業可能時間を確認してください');
+  if(o.decision!=null)check(['仮説','検証中','続行','変更','保留'].includes(o.decision.stage)&&typeof o.decision.memo==='string','案ごとのメモが不正です');
+  if(o.milestones)check(Array.isArray(o.milestones)&&o.milestones.length===3&&o.milestones.every(s=>typeof s==='string'),'30/60/90日の3項目を指定してください');
+ }
+ d.selected??=0;d.stage??='仮説';d.memo??='';d.history??=[];
+ check(Number.isInteger(d.selected)&&!!d.options[d.selected],'選択中の候補が不正です');
+ check(['仮説','検証中','続行','変更','保留'].includes(d.stage)&&typeof d.memo==='string','判断の形式が違います');
+ check(Array.isArray(d.history),'history は配列です');
+ d.history.forEach(h=>words(h,'date kind detail'));
+ return d;
+}
+const yen=x=>Math.round(x).toLocaleString('ja-JP')+'円';
+const expand=(s,o)=>s.replaceAll('{price}',o.economics?yen(o.economics.price):'価格未定').replaceAll('{units}',o.economics?String(o.economics.units):'数量未定');
+const mile=o=>o.milestones||['最初の発注と作業時間を記録','同じ条件で再受注できるか確認','累計の採算から継続か見直しかを決める'];
+const interval=(e,n)=>[Math.max(0,Math.floor(e.units*0.5)),e.units,Math.ceil(e.units*1.5)][n];
+function report(d){
+ validate(d);const o=d.options[d.selected],e=o.economics,c=calc(e);
+ const lines=['# '+d.title,'',d.business,'',d.goal,'','## 今回の判断','',d.stage+'　'+o.name,d.memo,'','## 前提と強み',...[...d.facts,...d.assets].map(x=>'- '+x),'','## 買い手を比較'];
+ for(const [i,a] of d.options.entries()){
+  lines.push('','### '+(i+1)+'　'+a.name+(i===d.selected?'（選択中）':''),expand(a.offer,a),'利用者　'+a.buyer+' / 支払者　'+a.payer,'理由　'+a.why,'現状　'+a.alternative,'弱点　'+a.risk,'参照　'+(a.proof.join(', ')||'裏付け未確認'));
+ }
+ lines.push('','## 採算の仮定（円）');
+ if(c){lines.push('1件 '+yen(e.price)+'、直接費 '+e.hours+'時間 × '+yen(e.rate)+'、その他 '+yen(e.extra)+'、固定費 '+yen(e.fixed)+'/月',
+ '1件の限界利益 '+yen(c.margin)+'、損益分岐点 '+(c.even===null?'到達不可':c.even+'件/月'),
+ '月間 '+e.units+'件、売上 '+yen(c.sales)+'、固定費差引後 '+yen(c.monthly));
+ for(let i=0;i<3;i++){const units=interval(e,i);lines.push('- '+['半分','標準','1.5倍'][i]+'　'+units+'件で '+yen(units*c.margin-e.fixed)+(capacity(o,units)?'　'+capacity(o,units):''))}}
+ else lines.push('未試算。単価、直接工数、時間単価、その他変動費、月間件数、固定費を確認する。');
+ lines.push('','## 最初の提案',expand(o.message,o),'','## 7日間で確かめること',expand(o.test,o),'続ける条件　'+o.pass,'見直す条件　'+o.fail,'','## 90日間の実行計画',...mile(o).map((x,i)=>'- '+(i+1)*30+'日　'+x),'','## 実際の反応',...(d.history.length?d.history.map(h=>'- '+h.date+' '+h.kind+'　'+h.detail):['未確認']),'','## 参考事例と限界');
+ d.sources.forEach((s,i)=>lines.push('',''+(i+1)+'. '+s.title+'　'+s.asOf,s.url,s.observation,'留意点　'+s.limit));
+ return lines.join('\n')+'\n';
+}
+const api={capacity,validate,calc,report,expand,fields,mile,interval,yen};
+if(typeof module==='object'&&module.exports)module.exports=api;else window.Biz=api;
+})();
