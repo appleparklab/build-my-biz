@@ -14,6 +14,16 @@ const root=fileURLToPath(new URL('./skills/',import.meta.url));
 const names=['build-my-biz',...specialists.map(id=>'bmb-'+id)];
 const targets=(host==='both'?['codex','claude']:[host]).map(h=>resolve(
  flags.includes('--project')?process.cwd():homedir(),h==='codex'?'.agents':'.claude'));
+const allowedLead=[
+ 'SKILL.md','agents/openai.yaml','assets/team.json','assets/template.json','assets/workshop.html',
+ 'references/discovery.md','references/plan.md','references/research.md','references/review.md','references/session.md',
+ 'scripts/biz.mjs','scripts/model.cjs','scripts/team.mjs'
+];
+function checkFiles(name,files){
+ const allowed=name==='build-my-biz'?allowedLead:['SKILL.md'];
+ const actual=files.map(f=>f.replaceAll('\\','/')).sort();
+ if(JSON.stringify(allowed)!==JSON.stringify(actual))throw Error('配布対象外のファイルまたは不足があります '+name);
+}
 function entries(p){
  const f=lstatSync(p);
  if(f.isSymbolicLink()||(!f.isDirectory()&&!f.isFile()))throw Error('通常のファイルを指定してください '+p);
@@ -35,17 +45,21 @@ for(const parent of targets){
  protect(parent);protect(join(parent,'skills'));
  for(const name of names){
   const source=join(root,name),path=join(parent,'skills',name),files=entries(source).sort();
+  checkFiles(name,files);
   protect(path);
   const upgrade=existsSync(path);
   if(upgrade){
    if(fingerprint(source)===fingerprint(path))continue;
-   // Only unmodified published lead skills qualify for migration.
-   const prior=[
-    'cc9827c6fd90b716f8053ffa37926a2af3ffb5d7054b4d0746b161224d640c4c', // e482898
-    '565fc0ddb26415a1d335e1d7863ed75c9ea0daf40485770b1f70f936a24e476d'  // 4e289a7
-   ];
-   if(name!=='build-my-biz'||!flags.includes('--upgrade')||
-      !prior.includes(fingerprint(path))){
+   // Only exact matches for published versions may be upgraded.
+   const prior={
+    'build-my-biz':[
+     'cc9827c6fd90b716f8053ffa37926a2af3ffb5d7054b4d0746b161224d640c4c',
+     '565fc0ddb26415a1d335e1d7863ed75c9ea0daf40485770b1f70f936a24e476d',
+     'fabb6ffd975026725874be326ff8c44d4128c00106a0c3f1d15bc14e69a40827'
+    ],
+    'bmb-research':['f3fb0dc54221731770d7812af5f5ee847cb2d8d73a19bb1a20983f7aacc3a451']
+   };
+   if(!flags.includes('--upgrade')||!prior[name]?.includes(fingerprint(path))){
     throw Error('既存版を保護しました。旧公式版の移行は --upgrade、独自の変更がある場合は別の作業フォルダで --project を使えます。 '+path);
    }
   }

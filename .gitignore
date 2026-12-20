@@ -6,3 +6,20 @@ node_modules/
 private/
 round-*/
 *.local.json
+
+# Private inputs and generated exports
+*.csv
+*.xlsx
+*.zip
+*.pdf
+*.local.*
+*.json
+!skills/build-my-biz/assets/template.json
+!skills/build-my-biz/assets/team.json
+*.html
+!skills/build-my-biz/assets/workshop.html
+plan.md
+pilot.md
+cases/
+examples/
+outputs/

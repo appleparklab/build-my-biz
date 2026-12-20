@@ -6,6 +6,7 @@ import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
 import model from '../skills/build-my-biz/scripts/model.cjs';
+import './distribution.mjs';
 const dir=fs.mkdtempSync(join(os.tmpdir(),'bmb-test-')),root=fileURLToPath(new URL('../',import.meta.url));
 const run=(f,...args)=>execFileSync(process.execPath,[f,...args],{encoding:'utf8',cwd:dir,stdio:'pipe'});
 const install=()=>run(join(root,'install.mjs'),'both','--project');
@@ -53,6 +54,16 @@ for(const client of ['.agents','.claude']){
  assert.throws(()=>model.validate({...d,options:[{...d.options[0],review:{owner:[42]}}]}));
  const state=JSON.parse(cmd('inspect',path));assert(state.test.includes('30,000円'));assert(!state.test.includes('{price}'));
  assert(model.report(d).includes('時間超過'));assert(!state.capacity.includes('超過'));
+ assert.throws(()=>cmd('search','x'));
+ const index=join(dir,client+'-input.json');
+ fs.writeFileSync(index,JSON.stringify([{id:1,tags:['x']},{id:2,category:'x',ai:true}]));
+ assert.equal(JSON.parse(cmd('search','--index',index,'x')).total,2);
+ assert.deepEqual(JSON.parse(cmd('search','--index',index,'x','--ai')).cases.map(x=>x.id),[2]);
+ const inside=join(dir,client,'skills','build-my-biz');
+ assert.throws(()=>cmd('search','--index',join(inside,'assets','template.json')));
+ assert.throws(()=>cmd('render',path,join(inside,'output')));
+ assert(!fs.existsSync(join(inside,'output')));
+ assert.throws(()=>cmd('render',path,join(root,'outputs','data')),/配布フォルダ/);
  const e=d.options[0].economics;
  assert.equal(model.calc({...e,hours:8}).even,null);
  assert.equal(model.calc({...e,units:0}).monthly,-60000);
@@ -69,4 +80,4 @@ for(const client of ['.agents','.claude']){
  assert.throws(()=>run(join(root,'install.mjs'),'both','--project','--upgrade'));
  assert.equal(fs.readFileSync(join(dir,client,'skills','build-my-biz','SKILL.md'),'utf8'),'preserve local edits');
 }
-console.log('PASS · isolated installation, validation, economics, history, safe export');
+console.log('PASS · isolated installation, validation, economics, external index search, output isolation, history, safe export');

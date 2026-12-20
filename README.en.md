@@ -53,6 +53,7 @@ For an existing business, use the same process to isolate a costly step and choo
 
 Start with what you can do, what you have access to or a problem you want to solve. Investigate how customers handle it today. Look for ways that real businesses earn revenue and check what would have to be true for the same approach to work for you.
 
+The distribution contains no company profiles or client records. Research uses sources you select for the current project and available public material. The analysis records sources and dates and separates verified facts from assumptions. Keep your inputs and outputs outside the distribution folder.
 
 ### 2. Decide where to compete and how to earn a profit
 
@@ -110,6 +111,7 @@ node install.mjs codex
 If you [download the ZIP](https://github.com/appleparklab/build-my-biz/archive/refs/heads/main.zip), extract it and run only the last command from the folder containing `install.mjs`. Substitute `claude` for Claude Code or `both` for both hosts.
 
 - Default destinations are `.agents/skills` and `.claude/skills` under your home directory. Add `--project` to install in the current project.
+- To upgrade from a prior release, run `node install.mjs codex --upgrade` from the latest checkout. The installer backs up supported, unmodified releases and prints the backup path. Backups may retain earlier datasets. Keep them out of distributions. Local edits are protected.
 
 </details>
 
