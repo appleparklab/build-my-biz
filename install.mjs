@@ -39,9 +39,13 @@ for(const parent of targets){
   const upgrade=existsSync(path);
   if(upgrade){
    if(fingerprint(source)===fingerprint(path))continue;
-   // Only the unmodified e482898 distribution qualifies for migration.
+   // Only unmodified published lead skills qualify for migration.
+   const prior=[
+    'cc9827c6fd90b716f8053ffa37926a2af3ffb5d7054b4d0746b161224d640c4c', // e482898
+    '565fc0ddb26415a1d335e1d7863ed75c9ea0daf40485770b1f70f936a24e476d'  // 4e289a7
+   ];
    if(name!=='build-my-biz'||!flags.includes('--upgrade')||
-      fingerprint(path)!=='cc9827c6fd90b716f8053ffa37926a2af3ffb5d7054b4d0746b161224d640c4c'){
+      !prior.includes(fingerprint(path))){
     throw Error('既存版を保護しました。旧公式版の移行は --upgrade、独自の変更がある場合は別の作業フォルダで --project を使えます。 '+path);
    }
   }

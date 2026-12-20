@@ -1,4 +1,4 @@
 interface:
   display_name: "Build My Biz"
-  short_description: "事業開発の7つの役割を束ね、候補の比較から採算審査、顧客検証まで進行する"
-  default_prompt: "$build-my-biz を起動し、最初の一問から案内して。"
+  short_description: "自分の強みを生かした新規事業の企画、既存事業の改善から、最初の販売と業務実験まで支援する"
+  default_prompt: "$build-my-biz 今やりたいことを聞いて、事業の形と最初に試すことを一緒に考えて。"

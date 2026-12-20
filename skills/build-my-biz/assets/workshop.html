@@ -26,36 +26,36 @@ footer{margin:26px 0;border-top:1px solid var(--line);padding:20px 0 36px;color:
 <body>
 <header><div class="wrap top"><div class="brand"><svg aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#143333"/><path d="M9 28V11h9a6 6 0 0 1 0 12h-3v5m6 0V16h5a6 6 0 0 1 0 12Z" fill="none" stroke="#d6f580" stroke-width="3.5"/><circle cx="29" cy="10" r="3" fill="white"/></svg>Build My Biz</div><div class="actions"><span class="badge" id="badge"></span><button class="primary" id="save">保存して再開 ↓</button></div></div></header>
 <main class="wrap">
-<div class="intro"><div class="eyebrow">BUSINESS WORKSHOP</div><h1 id="title"></h1><p id="goal"></p>
+<div class="intro"><div class="eyebrow">BUSINESS PLAN</div><h1 id="title"></h1><p id="goal"></p>
 <details id="background"><summary>前提と自社の強み</summary><div id="context"></div></details></div>
-<nav class="toolbar" aria-label="検討手順"><button data-tab="0"><b>01</b>事業案を比較</button><button data-tab="1"><b>02</b>採算を試算</button><button data-tab="2"><b>03</b>経営会議</button><button data-tab="3"><b>04</b>提案と検証</button><button data-tab="4"><b>05</b>結果を記録</button></nav>
+<nav class="toolbar" aria-label="検討手順"><button data-tab="0"><b>01</b>事業案を比較</button><button data-tab="1"><b>02</b>採算を試算</button><button data-tab="2"><b>03</b>実行条件</button><button data-tab="3"><b>04</b>提案と検証</button><button data-tab="4"><b>05</b>結果を記録</button></nav>
 <div id="feedback" role="status"></div>
 <div id="chooser" hidden><label>検討中の事業案<select id="choose"></select></label></div>
-<section id="compare"><div class="grid" id="cards"></div><div class="panel" id="detail"></div>
+<section id="compare"><div id="strategy" style="margin-bottom:16px"></div><div class="grid" id="cards"></div><div class="panel" id="detail"></div>
 <details id="edit" class="panel"><summary>選んだ案を編集する</summary><div class="fields"><label>案の名前<input id="name"></label><label>支払う人<input id="payer"></label></div>
 <div class="stack"><label>使う人<input id="buyer"></label><label>提供内容と課金単位<textarea id="offer"></textarea></label><label>提案文　<small>{price} は試算の単価に置き換わります</small><textarea id="draft"></textarea></label><label>7日以内の一手<textarea id="experiment"></textarea></label></div></details>
 <div id="sources"></div></section>
 <section id="finance" hidden><div class="pair"><div class="panel"><div class="line"><h2>試算の前提</h2><button id="reset">元の値に戻す</button></div><div class="fields" id="fields"></div><label>月に使える時間（任意）<input id="available" type="number" step="any" min="0" placeholder="未確認"></label><p class="small">金額は円。件数には、月内の同じ単位の取引を入力します。0と未入力は区別されます。</p></div><div class="panel"><h2>月間の試算</h2><div id="results" aria-live="polite"></div></div></div><div class="panel" id="scenario"></div></section>
 
 <section id="council" hidden>
- <article class="panel"><div class="kicker">TEAM REVIEW</div><h2>この条件で引き受けられるか</h2>
+ <article class="panel"><div class="kicker">FEASIBILITY</div><h2>この事業を始める条件</h2>
  <div id="opening"></div><div id="verdict" class="focus"></div>
- <p class="muted">現在の案を7つの観点で確認します。金額・時間は入力値から再計算。検討メモは作成時点の見解です。</p>
+ <p class="muted">現在の案を9つの観点で確認します。金額・時間は入力値から再計算。検討メモは作成時点の見解です。</p>
  <div id="voices"></div>
  </article>
  <div class="panel stack">
- <h2>経営会議で決めること</h2>
+ <h2>試す前に決めること</h2>
  <label>意見の分かれた点・未解決の条件<textarea id="conflict"></textarea></label>
  <div class="fields"><label>次の担当<input id="owner" placeholder="未定"></label><label>期限<input id="due" placeholder="未定"></label></div>
  <div class="pair"><label>続ける条件<textarea id="pass"></textarea></label><label>見直す条件<textarea id="fail"></textarea></label></div>
  <label>判断<select id="stage"><option>仮説</option><option>検証中</option><option>続行</option><option>変更</option><option>保留</option></select></label>
  <label>あなたの判断理由・次回確認すること<textarea id="memo"></textarea></label>
- <div><button id="logMinute" class="primary">この判断を議事録に残す</button><p class="small">記録後は「保存して再開」でファイルに保存してください。</p></div>
- <div role="status" id="minuteFeedback"></div><h3>この案の議事録</h3><div id="minutes"></div>
+ <div><button id="logMinute" class="primary">判断を記録する</button><p class="small">記録後は「保存して再開」でファイルに保存してください。</p></div>
+ <div role="status" id="minuteFeedback"></div><h3>判断の履歴</h3><div id="minutes"></div>
  </div>
 </section>
 <section id="proposal" hidden><div id="plan"></div></section>
-<section id="record" hidden><div class="panel stack"><h2>実際の反応と次の判断</h2><div id="history"></div><div class="inputlog stack"><div class="fields"><label>観測した日<input id="date" type="date"></label><label>反応の種類<select id="kind"><option>未返信</option><option>関心あり</option><option>見積依頼</option><option>発注</option><option>入金</option><option>見送り</option><option>工数の実測</option><option>その他</option></select></label></div><label>観測した事実<textarea id="result" placeholder="例　見積依頼を受けた。納期を聞かれたが、発注はまだ。"></textarea></label><div><button id="add">記録に追加</button></div></div></div></section>
+<section id="record" hidden><div class="panel stack"><h2>実際の反応と次の判断</h2><div id="history"></div><div class="inputlog stack"><div class="fields"><label>観測した日<input id="date" type="date"></label><label>反応の種類<select id="kind"><option>未返信</option><option>関心あり</option><option>見積依頼</option><option>発注</option><option>入金</option><option>見送り</option><option>工数の実測</option><option>その他</option></select></label></div><label>観測した事実<textarea id="result" placeholder="商談で分かったこと、実際にかかった時間など"></textarea></label><div><button id="add">記録に追加</button></div></div></div></section>
 <div class="actions"><button class="primary" id="next"></button><button id="report">企画書を保存 ↓</button><button id="print">印刷・PDF</button><button id="import">保存データを開く</button><input type="file" accept=".json" id="file" hidden></div>
 <footer><strong>次回のAIとの対話</strong>　「保存して再開」でJSONをダウンロードし、Build My Biz に添えて「この続きから」と伝えてください。画面内で編集した内容は保存するまで端末に残りません。外部への自動送信はありません。金額は試算です。</footer>
 </main><script>/*MODEL*/</script><script>
@@ -71,6 +71,7 @@ function point(t,v,cls=''){return put(el('div','','point '+cls),el('h3',t),el('p
 function note(s){$('feedback').textContent=s}
 function touch(){$('minuteFeedback').textContent='';dirty=true;note('');$('badge').textContent='未保存の変更'}
 function drawCards(){
+ $('strategy').replaceChildren(...(d.strategy?[put(el('div','','panel'),el('h2','事業戦略'),...Biz.strategyRows(d).map(pair=>point(...pair)))]:[]));
  $('cards').replaceChildren(...d.options.map((o,i)=>{
  const b=el('button','','opt');b.setAttribute('aria-pressed',i===d.selected);b.onclick=()=>{select(i);$('cards').children[i].focus({preventScroll:true})};
  const c=Biz.calc(o.economics);
@@ -105,7 +106,7 @@ function proposal(){
  const o=cur(),panel=()=>el('div','','panel');
  const m=el('p',Biz.expand(o.message,o));m.id='message';
  const t=put(el('div','','timeline'),...Biz.mile(o).map((x,i)=>put(el('div','','line'),el('b',(i+1)*30+' 日'),el('span',x))));
- $('plan').replaceChildren(put(panel(),el('h2','最初の提案文'),m,el('small','下書きです。相手先に自動で送信されることはありません。')),put(panel(),el('h2','7日間で確認すること'),el('p',Biz.expand(o.test,o)),put(el('div','','pair'),point('続ける条件',o.pass),point('見直す条件',o.fail,'risk'))),put(panel(),el('h2','90日間の実行計画'),t));
+ $('plan').replaceChildren(put(panel(),el('h2','最初の提案文'),m,el('small','下書きです。相手先に自動で送信されることはありません。')),put(panel(),el('h2','7日間で確認すること'),el('p',Biz.expand(o.test,o)),put(el('div','','pair'),point('続ける条件',o.pass),point('見直す条件',o.fail,'risk'))),...(o.experiment?[put(panel(),el('h2','現場で試す手順'),...Biz.trialRows(o).map(pair=>point(...pair)))]:[]),put(panel(),el('h2','90日間の実行計画'),t));
 }
 function historyView(){
  $('history').replaceChildren(...d.history.map(h=>point(h.date+'　'+h.kind,h.detail)));
@@ -138,8 +139,8 @@ function inputs(){
  }));
 }
 function council(){
- const o=cur(),b=Biz.board(o);
- $('opening').replaceChildren(...(d.recommendation?[point('会議開始時の提案',d.recommendation)]:[]));
+ const o=cur(),b=Biz.board(o,d);
+ $('opening').replaceChildren(...(d.recommendation?[point('当初の事業提案',d.recommendation)]:[]));
  $('verdict').className=b.status.startsWith('設定した件数')?'focus':'help';
  $('verdict').replaceChildren(el('h3',b.status));
  $('voices').replaceChildren(...b.views.map(([role,view])=>point(role,view,role==='反証'?'risk':'')));
@@ -183,7 +184,7 @@ function tab(i){
  if(!valid())return;
  idx=i;['compare','finance','council','proposal','record'].forEach((id,n)=>$(id).hidden=n!==i);
  document.querySelectorAll('[data-tab]').forEach((b,n)=>{b.classList.toggle('on',i===n);b.setAttribute('aria-current',i===n?'step':'false')});
- $('chooser').hidden=i===0;$('next').textContent=['採算を試算する →','経営会議へ →','提案と検証へ →','結果を記録する →','保存して再開 ↓'][i]
+ $('chooser').hidden=i===0;$('next').textContent=['採算を試算する →','実行条件へ →','提案と検証へ →','結果を記録する →','保存して再開 ↓'][i]
 }
 function init(){
  $('title').textContent=d.title;document.title=d.title+' | Build My Biz';$('goal').textContent=d.goal;$('badge').textContent=d.stage;

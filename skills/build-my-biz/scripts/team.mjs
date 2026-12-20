@@ -6,7 +6,7 @@ export const specialists=Object.keys(catalog.roles);
 export function agenda(name='all'){
  const rounds=name==='all'?['discover','design','review','decide']:[name];
  const meetings=rounds.map(key=>{
-  if(!Object.hasOwn(catalog.workshops,key))throw Error('会議名は all / '+Object.keys(catalog.workshops).join(' / '));
+  if(!Object.hasOwn(catalog.workshops,key))throw Error('工程名は all / '+Object.keys(catalog.workshops).join(' / '));
   return {key,...catalog.workshops[key]};
  });
  const roles=[...new Set(meetings.flatMap(r=>r.roles))].map(id=>{
