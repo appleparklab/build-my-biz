@@ -1,0 +1,85 @@
+{
+  "roles": {
+    "discovery": {
+      "name": "事業開発",
+      "output": "再利用できる資源と、使えない条件を対で渡す。"
+    },
+    "research": {
+      "name": "市場調査",
+      "output": "出典・時点・反例・未確認の需要を営業に渡す。"
+    },
+    "offer": {
+      "name": "営業企画",
+      "output": "決裁者、販売単位、対応範囲と除外事項を現場へ渡す。"
+    },
+    "operations": {
+      "name": "業務設計",
+      "output": "実作業の上限と超過時の代案を財務へ渡す。"
+    },
+    "finance": {
+      "name": "財務",
+      "output": "実行できる件数での利益と、赤字になる条件を返す。"
+    },
+    "challenge": {
+      "name": "反証",
+      "output": "最大の異論と、その異論を覆せる観測を残す。"
+    },
+    "validation": {
+      "name": "顧客検証",
+      "output": "担当、期限、続行と見送りの条件を進行役へ返す。"
+    }
+  },
+  "workshops": {
+    "discover": {
+      "title": "事業発掘ワークショップ",
+      "question": "今ある仕事から何を切り出せるか",
+      "roles": [
+        "discovery",
+        "research",
+        "offer"
+      ],
+      "deliverable": "既存業務、代替手段、支払者別の仮説"
+    },
+    "design": {
+      "title": "販売設計会議",
+      "question": "誰にどこまでを有料で提供するか",
+      "roles": [
+        "research",
+        "offer",
+        "operations"
+      ],
+      "deliverable": "見積単位、顧客の代替、除外作業"
+    },
+    "review": {
+      "title": "採算・実行審査",
+      "question": "売れた場合に引き受けて利益が残るか",
+      "roles": [
+        "operations",
+        "finance",
+        "challenge"
+      ],
+      "deliverable": "工数上限、採算分岐、強い反論と修正案"
+    },
+    "decide": {
+      "title": "経営判断会議",
+      "question": "どの条件で、いくらまで試すか",
+      "roles": [
+        "finance",
+        "challenge",
+        "validation"
+      ],
+      "deliverable": "異論、決裁待ちの案、担当・期限、停止基準"
+    },
+    "followup": {
+      "title": "検証振り返り",
+      "question": "新しい証拠で前回の判断がどう変わったか",
+      "roles": [
+        "validation",
+        "operations",
+        "finance",
+        "challenge"
+      ],
+      "deliverable": "旧判断、実測と予想の差、再提案か見送りか"
+    }
+  }
+}

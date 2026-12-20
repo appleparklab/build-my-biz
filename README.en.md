@@ -1,4 +1,4 @@
-# Build My Biz — Business Development for Codex and Claude Code
+# Build My Biz
 
 [日本語](README.md)
 

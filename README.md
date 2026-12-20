@@ -1,4 +1,4 @@
-# Build My Biz — 新規事業開発のためのAIスキル
+# Build My Biz
 
 [English](README.en.md)
 

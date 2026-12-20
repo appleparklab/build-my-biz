@@ -1,6 +1,7 @@
 import {readFileSync,writeFileSync,mkdirSync,existsSync,renameSync,mkdtempSync,realpathSync} from 'node:fs';
 import {resolve,join,dirname,isAbsolute,relative,sep} from 'node:path';
 import model from './model.cjs';
+import {agenda} from './team.mjs';
 const asset=name=>readFileSync(new URL(name,import.meta.url),'utf8').replace(/^\uFEFF/,'');
 const read=name=>model.validate(JSON.parse(readFileSync(name,'utf8').replace(/^\uFEFF/,'')));
 const [cmd,src,out,...rest]=process.argv.slice(2);
@@ -44,16 +45,21 @@ function render(d,dest){
  const dir=external(dest);
  if(existsSync(dir))throw Error('出力先は新しい名前を指定してください');
  const json=JSON.stringify(d,null,2);
- const page=asset('../assets/workshop.html').replace('/*MODEL*/',()=>asset('./model.cjs')).replace('/*CASE*/',()=>json.replaceAll('<','\\u003c'));
+ const page=asset('../assets/workshop.html').replace('/*MODEL*/',()=>asset('./model.cjs').replace('/*TEAM*/null',()=>JSON.stringify(JSON.parse(asset('../assets/team.json'))).replaceAll('<','\\u003c'))).replace('/*CASE*/',()=>json.replaceAll('<','\\u003c'));
  mkdirSync(dirname(dir),{recursive:true});
  const tmp=mkdtempSync(join(dirname(dir),'.biz-'));
  for(const [name,data] of Object.entries({'case.json':json,'plan.md':model.report(d),'index.html':page}))writeFileSync(join(tmp,name),data,{flag:'wx',mode:0o600});
  renameSync(tmp,dir);console.log(join(dir,'index.html'));
 }
 try{
- if(cmd==='search')search();
+ if(cmd==='agenda')console.log(JSON.stringify(agenda(src),null,2));
+ else if(cmd==='board'&&src){
+  const d=read(src);
+  console.log(JSON.stringify(d.options.map(o=>({name:o.name,...model.board(o),minutes:o.minutes||[]})),null,2));
+ }
+ else if(cmd==='search')search();
  else if(cmd==='demo'&&src)render(model.validate(JSON.parse(asset('../assets/template.json'))),src);
  else if(cmd==='render'&&src&&out)render(read(src),out);
- else if(cmd==='inspect'&&src){const d=read(src),o=d.options[d.selected];console.log(JSON.stringify({title:d.title,stage:d.stage,choice:o.name,memo:d.memo,assumptions:o.economics,result:model.calc(o.economics),capacity:model.capacity(o),test:model.expand(o.test,o),history:d.history},null,2))}
- else throw Error('使い方: search --index 外部.json [語 ...] [--ai] [--limit 6] / demo 出力先 / render 案件.json 新規出力先 / inspect 案件.json');
+ else if(cmd==='inspect'&&src){const d=read(src),o=d.options[d.selected];console.log(JSON.stringify({title:d.title,stage:d.stage,choice:o.name,memo:d.memo,board:model.board(o),minutes:o.minutes||[],assumptions:o.economics,result:model.calc(o.economics),capacity:model.capacity(o),test:model.expand(o.test,o),history:d.history},null,2))}
+ else throw Error('使い方: agenda [all|discover|design|review|decide|followup] / board 案件.json / search --index 外部.json [語 ...] [--ai] [--limit 6] / demo 出力先 / render 案件.json 新規出力先 / inspect 案件.json');
 }catch(e){console.error(e.message);process.exitCode=1}
