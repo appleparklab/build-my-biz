@@ -16,8 +16,8 @@ const targets=(host==='both'?['codex','claude']:[host]).map(h=>resolve(
  flags.includes('--project')?process.cwd():homedir(),h==='codex'?'.agents':'.claude'));
 const allowedLead=[
  'SKILL.md','agents/openai.yaml','assets/team.json','assets/template.json','assets/workshop.html',
- 'references/discovery.md','references/plan.md','references/research.md','references/review.md','references/session.md',
- 'scripts/biz.mjs','scripts/model.cjs','scripts/team.mjs'
+ 'references/diagrams.md','references/discovery.md','references/plan.md','references/research.md','references/review.md','references/session.md',
+ 'scripts/biz.mjs','scripts/diagrams.mjs','scripts/model.cjs','scripts/team.mjs'
 ];
 function checkFiles(name,files){
  const allowed=name==='build-my-biz'?allowedLead:['SKILL.md'];
@@ -53,6 +53,7 @@ for(const parent of targets){
    // Only exact matches for published versions may be upgraded.
    const prior={
     'build-my-biz':[
+     '12cd7a263d8f910b9937b09dc4fdbecf474caa887d0b26773f1d7397669aaad3',
      'cc9827c6fd90b716f8053ffa37926a2af3ffb5d7054b4d0746b161224d640c4c',
      '565fc0ddb26415a1d335e1d7863ed75c9ea0daf40485770b1f70f936a24e476d',
      'fabb6ffd975026725874be326ff8c44d4128c00106a0c3f1d15bc14e69a40827'

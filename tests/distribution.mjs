@@ -14,6 +14,7 @@ const allowed=new Set([
  ...['agent-flow','first-workshop'].flatMap(n=>['docs/'+n+'.png','docs/'+n+'-mobile.png']),
  ...packages.map(name=>'skills/'+name+'/SKILL.md'),
  ...['agents/openai.yaml','assets/team.json','assets/template.json','assets/workshop.html',
+  'references/diagrams.md','scripts/diagrams.mjs',
   'references/discovery.md','references/plan.md','references/research.md','references/review.md',
   'references/session.md','scripts/biz.mjs','scripts/model.cjs','scripts/team.mjs'].map(f=>'skills/build-my-biz/'+f)
 ]);
@@ -29,7 +30,8 @@ function audit(dir=''){
   assert(allowed.delete(file),'Unexpected package file: '+file);
   if(file.endsWith('.png')||file==='tests/distribution.mjs')continue;
   const text=readFileSync(join(root,file),'utf8');
-  for(const link of text.match(/https?:\/\/[^\s)>"']+/g)||[])
+  const body=file==='skills/build-my-biz/scripts/diagrams.mjs'?text.replace('xmlns="http://www.w3.org/2000/svg"',''):text;
+  for(const link of body.match(/https?:\/\/[^\s)>"']+/g)||[])
    assert(file.startsWith('README')&&docsLinks.has(link),'Unexpected URL in '+file);
   assert(!/(?:株式会社|合同会社|有限会社|[\w.+-]+@[\w.-]+\.[a-z]{2,}|[a-z]:[\\/]Users[\\/])/i.test(text),'Check for identifiers in '+file);
  }

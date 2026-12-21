@@ -38,6 +38,34 @@ for(const client of ['.agents','.claude']){
  assert.throws(()=>model.validate({...d,strategy:{}}));
  assert.throws(()=>model.validate({...d,options:[{...d.options[0],experiment:{...d.options[0].experiment,steps:[]}}]}));
  assert.equal(JSON.parse(cmd('inspect',path)).result.monthly,90000);
+ const map=join(dir,client+'-map');
+ assert.throws(()=>cmd('diagrams',path,map));
+ const m=fixture();
+ m.facts=['本文 A'];
+ const g=m.options[0].diagram={
+  claim:'<script>&',offer:'O',revenue:'R',cost:'C',decision:'D',focus:'F',reason:'H',
+  actors:['A','B','C'].map(name=>({name,job:'J',gain:'G',risk:'R'})),user:2,provider:1,payer:3,
+  edges:[{from:1,to:2,kind:'提供',action:'A',status:'根拠',fact:1,note:'I'},
+   {from:2,to:3,kind:'情報',action:'B',status:'不明',note:'K'},
+   {from:3,to:1,kind:'対価',action:'C',status:'仮説',note:'J'}],path:[3,1]
+ };
+ const input=join(dir,client+'-graph.json');
+ const create=dest=>{fs.writeFileSync(input,JSON.stringify(m));cmd('diagrams',input,dest)};
+ create(map);
+ const plate=n=>fs.readFileSync(join(map,n),'utf8');
+ assert(plate('01-decision.svg').includes('&lt;script&gt;&amp;'));
+ assert(plate('01-decision.svg').includes('30,000円'));
+ assert(plate('08-actors.svg').includes('支払'));
+ assert(plate('evidence.txt').includes('本文 A'));
+ const lines=s=>s.match(/<line x1="[^"]+" y1="[^"]+" x2="[^"]+" y2="[^"]+"/g);
+ const all=plate('02-structure.svg'),focus=plate('03-path.svg');
+ assert.deepEqual(lines(all),lines(focus));
+ assert.equal(focus.match(/stroke-width="5"/g).length,2);
+ assert.throws(()=>create(map));
+ assert.throws(()=>create(join(root,'outputs','data')));
+ g.path=[3,2];assert.throws(()=>create(map+'-bad'),/強調経路/);
+ g.path=[1];g.edges[0].fact=2;assert.throws(()=>create(map+'-bad'),/出典/);
+ assert(!fs.existsSync(map+'-bad'));
  const [custom,standard,software]=JSON.parse(cmd('board',path));
  assert.equal(custom.net,30000);assert.equal(custom.max,6);
  assert.deepEqual(model.scenarios(d.options[0]).map(r=>[r.n,r.used,r.net]),[[5,5,15000],[10,6,30000],[15,6,30000]]);

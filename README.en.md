@@ -74,6 +74,8 @@ Bring back buyer responses and operating data. Recalculate the economics and com
 <a id="outputs"></a>
 ## What you take away
 
+Ask the agent to read a complete article and map its business model. The agent traces claims to evidence and prepares the data. The local [diagram workflow](skills/build-my-biz/references/diagrams.md) renders four Japanese 16:9 SVGs covering the decision, full transaction map, one highlighted path in the same positions, and stakeholder incentives. A separate ledger records evidence and hypotheses.
+
 Ask for a complete business plan or use a single capability such as market research or pricing.
 
 | File | What it contains |

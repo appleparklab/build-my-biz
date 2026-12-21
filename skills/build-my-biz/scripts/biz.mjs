@@ -1,6 +1,7 @@
 import {readFileSync,writeFileSync,mkdirSync,existsSync,renameSync,mkdtempSync,realpathSync} from 'node:fs';
 import {resolve,join,dirname,isAbsolute,relative,sep} from 'node:path';
 import model from './model.cjs';
+import {diagrams} from './diagrams.mjs';
 import {agenda} from './team.mjs';
 const asset=name=>readFileSync(new URL(name,import.meta.url),'utf8').replace(/^\uFEFF/,'');
 const read=name=>model.validate(JSON.parse(readFileSync(name,'utf8').replace(/^\uFEFF/,'')));
@@ -41,17 +42,19 @@ function search(){
  }).filter(r=>!terms.length||r.score>0).sort((a,b)=>b.score-a.score);
  console.log(JSON.stringify({total:hits.length,cases:hits.slice(0,n).map(r=>r.x)},null,2));
 }
-function render(d,dest){
+function save(dest,files,first){
  const dir=external(dest);
  if(existsSync(dir))throw Error('出力先は新しい名前を指定してください');
- const json=JSON.stringify(d,null,2);
- const page=asset('../assets/workshop.html').replace('/*MODEL*/',()=>asset('./model.cjs').replace('/*TEAM*/null',()=>JSON.stringify(JSON.parse(asset('../assets/team.json'))).replaceAll('<','\\u003c'))).replace('/*CASE*/',()=>json.replaceAll('<','\\u003c'));
  mkdirSync(dirname(dir),{recursive:true});
- const pilot=model.pilot(d);
- const extras=pilot?{'pilot.md':pilot,'measurements.csv':'\ufeff日付,事業案,現行または試行,対象件数,作業時間（分）,手戻り（件）,直接費（円）,指標名,測定値,単位,品質確認,備考\r\n'}:{};
  const tmp=mkdtempSync(join(dirname(dir),'.biz-'));
- for(const [name,data] of Object.entries({'case.json':json,'plan.md':model.report(d),'index.html':page,...extras}))writeFileSync(join(tmp,name),data,{flag:'wx',mode:0o600});
- renameSync(tmp,dir);console.log(join(dir,'index.html'));
+ for(const [name,data] of Object.entries(files))writeFileSync(join(tmp,name),data,{flag:'wx',mode:0o600});
+ renameSync(tmp,dir);console.log(join(dir,first));
+}
+function render(d,dest){
+ const json=JSON.stringify(d,null,2),pilot=model.pilot(d);
+ const page=asset('../assets/workshop.html').replace('/*MODEL*/',()=>asset('./model.cjs').replace('/*TEAM*/null',()=>JSON.stringify(JSON.parse(asset('../assets/team.json'))).replaceAll('<','\\u003c'))).replace('/*CASE*/',()=>json.replaceAll('<','\\u003c'));
+ const extras=pilot?{'pilot.md':pilot,'measurements.csv':'\ufeff日付,事業案,現行または試行,対象件数,作業時間（分）,手戻り（件）,直接費（円）,指標名,測定値,単位,品質確認,備考\r\n'}:{};
+ save(dest,{'case.json':json,'plan.md':model.report(d),'index.html':page,...extras},'index.html');
 }
 try{
  if(cmd==='agenda')console.log(JSON.stringify(agenda(src),null,2));
@@ -62,6 +65,7 @@ try{
  else if(cmd==='search')search();
  else if(cmd==='demo'&&src)render(model.validate(JSON.parse(asset('../assets/template.json'))),src);
  else if(cmd==='render'&&src&&out)render(read(src),out);
+ else if(cmd==='diagrams'&&src&&out)save(out,diagrams(read(external(src))),'01-decision.svg');
  else if(cmd==='inspect'&&src){const d=read(src),o=d.options[d.selected];console.log(JSON.stringify({title:d.title,stage:d.stage,choice:o.name,memo:d.memo,strategy:d.strategy,experiment:o.experiment,board:model.board(o,d),minutes:o.minutes||[],assumptions:o.economics,result:model.calc(o.economics),capacity:model.capacity(o),test:model.expand(o.test,o),history:d.history},null,2))}
- else throw Error('使い方: agenda [all|discover|design|review|decide|followup] / board 案件.json / search --index 外部.json [語 ...] [--ai] [--limit 6] / demo 出力先 / render 案件.json 新規出力先 / inspect 案件.json');
+ else throw Error('使い方: agenda [all|discover|design|review|decide|followup] / board 案件.json / search --index 外部.json [語 ...] [--ai] [--limit 6] / demo 出力先 / render 案件.json 新規出力先 / diagrams 案件.json 新規出力先 / inspect 案件.json');
 }catch(e){console.error(e.message);process.exitCode=1}
